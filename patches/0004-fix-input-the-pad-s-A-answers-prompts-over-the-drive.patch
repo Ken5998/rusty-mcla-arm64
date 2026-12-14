@@ -1,8 +1,8 @@
-From 82ae756727fc4f000db048367c59ec3f1efcac70 Mon Sep 17 00:00:00 2001
+From af1d19134975c63bfb7d88109450758b425be994 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Kenan=20Kasumovi=C4=87?=
  <46025606+Ken5998@users.noreply.github.com>
 Date: Mon, 26 Oct 2026 16:59:57 +0000
-Subject: [PATCH 5/6] fix(input): the pad's A answers prompts over the drive
+Subject: [PATCH 4/5] fix(input): the pad's A answers prompts over the drive
 
 Outside the menus A only reached the driving actions, so a new career's
 save boxes, message boxes and a tutorial's CONTINUE took only the
@@ -12,10 +12,10 @@ keyboard's Enter. A now sets the same accept as Enter there too.
  1 file changed, 3 insertions(+)
 
 diff --git a/mcla-rs/crates/game/src/main.rs b/mcla-rs/crates/game/src/main.rs
-index 93003a1..4f2d7ac 100644
+index 1e339d9..1642b79 100644
 --- a/mcla-rs/crates/game/src/main.rs
 +++ b/mcla-rs/crates/game/src/main.rs
-@@ -2257,6 +2257,9 @@ impl App {
+@@ -3254,6 +3254,9 @@ impl App {
              self.game.nav_map |= p(6) && (self.game.show_map || self.game.phone_call_up());
              return;
          }

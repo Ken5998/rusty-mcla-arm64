@@ -1,8 +1,8 @@
-From d6d4ac2d8dc076b59e8617effb66b34c48fd7f31 Mon Sep 17 00:00:00 2001
+From 880e9d29584335f423a531080fc8669d68bf6c75 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Kenan=20Kasumovi=C4=87?=
  <46025606+Ken5998@users.noreply.github.com>
 Date: Wed, 21 Oct 2026 19:46:06 +0000
-Subject: [PATCH 1/6] build: build SDL without X11/Wayland on Linux
+Subject: [PATCH 1/5] build: build SDL without X11/Wayland on Linux
 
 SDL is only used for game pads here (winit opens the window), but its
 CMake build refuses to configure on Linux without the X11 or Wayland
@@ -12,13 +12,13 @@ development files. A Unix console build needs neither.
  1 file changed, 4 insertions(+)
 
 diff --git a/mcla-rs/crates/game/Cargo.toml b/mcla-rs/crates/game/Cargo.toml
-index 018939d..0d5a673 100644
+index a43db08..94d9dd1 100644
 --- a/mcla-rs/crates/game/Cargo.toml
 +++ b/mcla-rs/crates/game/Cargo.toml
-@@ -39,3 +39,7 @@ rodio = { version = "0.20", default-features = false, features = ["symphonia-all
- # (the message box when no graphics device can be made - hooks::gpu_init_failed, GitHub #16)
+@@ -44,3 +44,7 @@ rodio = { version = "0.20", default-features = false, features = ["symphonia-all
  [target.'cfg(windows)'.dependencies]
- windows-sys = { version = "0.59", features = ["Win32_UI_WindowsAndMessaging"] }
+ # (and the core classes / thread placement on hybrid CPUs - cpuset.rs)
+ windows-sys = { version = "0.59", features = ["Win32_UI_WindowsAndMessaging", "Win32_System_Threading", "Win32_System_SystemInformation"] }
 +
 +# Linux: SDL is only used for game pads here (winit opens the window), so build it without X11/Wayland
 +[target.'cfg(target_os = "linux")'.dependencies]

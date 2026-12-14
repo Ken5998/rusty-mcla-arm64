@@ -106,14 +106,11 @@ entry.
   on the Adreno.
 - **Resolution:** 1280x720 is the lightest. Alt+Enter cycles the game between
   a window, borderless and full screen.
-- **Speed on Adreno GPUs:** the city is drawn with one program per
-  material (and sample count) instead of one for all of them, which Turnip's compiler turns
-  into a program four to eight times shorter. They are built in the
-  background the first few minutes of play (the game is slower until
-  then) and kept by Mesa's shader cache for the next start; the ones you
-  have drawn are listed in `city-programs.txt` and built again as the game
-  starts, before they are needed.
-  `MCLA_CITY_SPEC=0` draws as upstream does. The game also prepares the
+- **Speed on Adreno GPUs:** since 0.2x upstream draws the city's, the cars'
+  and the props' opaque batches with one program per material
+  (`MCLA_MODE_PIPES=0` turns it off), built behind the loading, which is what
+  this port's own per-material city programs did before; the port no longer
+  carries its own version. The game also prepares the
   next frame while the GPU draws the last one instead of waiting for the
   desktop to show each frame first; `MCLA_PRESENT_NOTIFY=1` waits as
   upstream does.
