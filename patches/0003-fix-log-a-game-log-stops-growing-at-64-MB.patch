@@ -1,8 +1,8 @@
-From 34ae7dbf7701b8b6b3f86a885554969afdd161f2 Mon Sep 17 00:00:00 2001
+From d98471390ca59de65eb20ed1ecb27a4578e3e475 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Kenan=20Kasumovi=C4=87?=
  <46025606+Ken5998@users.noreply.github.com>
 Date: Mon, 26 Oct 2026 16:34:34 +0000
-Subject: [PATCH 4/6] fix(log): a game log stops growing at 64 MB
+Subject: [PATCH 3/5] fix(log): a game log stops growing at 64 MB
 
 A message repeated every frame filled 9-12 GB log files on the RP6.
 stderr still gets every line.
@@ -11,7 +11,7 @@ stderr still gets every line.
  1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/mcla-rs/crates/game/src/hooks.rs b/mcla-rs/crates/game/src/hooks.rs
-index c108667..31569f5 100644
+index f123391..fcb956c 100644
 --- a/mcla-rs/crates/game/src/hooks.rs
 +++ b/mcla-rs/crates/game/src/hooks.rs
 @@ -26,6 +26,9 @@ use std::time::{Duration, Instant};
@@ -21,10 +21,10 @@ index c108667..31569f5 100644
 +/// A game log stops growing at this size (stderr still gets everything), so a message repeated every frame cannot
 +/// fill the disk.
 +const LOG_FILE_MAX: u64 = 64 << 20;
- /// The developer's old extraction folder, used only when nothing next to the exe exists.
- /// TODO-remove-before-release (docs/LAUNCHER.md, open list): a player's machine has no such folder; delete this and its test.
- const DEV_DATA_FALLBACK: &str = "D:/MCLA/extracted/cache";
-@@ -178,13 +181,21 @@ fn log_sender() -> Option<&'static Mutex<std::sync::mpsc::Sender<LogMsg>>> {
+ 
+ pub struct Runtime {
+     pub settings: Settings,
+@@ -190,13 +193,21 @@ fn log_sender() -> Option<&'static Mutex<std::sync::mpsc::Sender<LogMsg>>> {
                  let mut file: Option<std::fs::File> = None;
                  // (everything logged before the file was opened, written to it when it is)
                  let mut pre: Vec<u8> = Vec::new();
@@ -47,7 +47,7 @@ index c108667..31569f5 100644
                                  }
                                  None if pre.len() < 1 << 20 => pre.extend_from_slice(&b),
                                  None => {}
-@@ -192,7 +203,9 @@ fn log_sender() -> Option<&'static Mutex<std::sync::mpsc::Sender<LogMsg>>> {
+@@ -204,7 +215,9 @@ fn log_sender() -> Option<&'static Mutex<std::sync::mpsc::Sender<LogMsg>>> {
                          }
                          LogMsg::Open(mut f, header) => {
                              let _ = f.write_all(header.as_bytes());
