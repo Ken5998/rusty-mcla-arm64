@@ -48,7 +48,8 @@ disc="$work/discs/Midnight Club - Los Angeles - Complete Edition (USA, Europe).i
 truncate -s 10M "$disc"
 
 export HOME="$work/home" XDG_DATA_HOME="$work/home/.local/share" MCLA_GAME_ARCHIVE="$work/game.tar.gz"
-export MCLA_FFMPEG="$work/ffmpeg" MCLA_ADD_TO_STEAM=1 MCLA_DATA_SPACE=1000
+# (No Steam debugging port here: the Steam entry is written to shortcuts.vdf.)
+export MCLA_FFMPEG="$work/ffmpeg" MCLA_ADD_TO_STEAM=1 MCLA_DATA_SPACE=1000 ADD_TO_STEAM_CEF="http://127.0.0.1:9"
 unset DISPLAY WAYLAND_DISPLAY
 dir="$work/home/.local/share/RustyMCLA-arm64"
 bash "$repo/scripts/install.sh" "$disc" > "$work/first.log" 2>&1 || { cat "$work/first.log"; fail "the install"; }

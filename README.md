@@ -102,9 +102,12 @@ only when Steam launches it. Steam adds it as a non-Steam game (native, no
 Proton), without artwork: pick it with SteamGridDB (the Decky plugin), and an
 Update keeps what you picked. With `MCLA_ARTWORK=1` the install draws its own
 instead: the game takes two screenshots of itself from your data and
-`steam-art` lays the title over them. Steam is closed
-for a moment and started again, since it would otherwise overwrite the new
-entry.
+`steam-art` lays the title over them.
+With Decky Loader installed the entry goes in through Steam itself, as a
+Decky plugin adds one, at once and with no restart (through the debugging
+port Decky opens, 127.0.0.1:8080). Without Decky, Steam is closed for a moment
+and started again, since it would otherwise overwrite the new entry (in
+SteamOS's Game Mode it starts again by itself).
 
 - **Settings the install writes** into the game's own
   `~/.local/share/RustyMCLA/settings.toml`: the window mode and size, vsync,
