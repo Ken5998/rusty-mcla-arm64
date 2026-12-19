@@ -47,7 +47,12 @@ jobs:
               gh release download "$tag" --pattern RustyMCLA-Launcher-linux-arm64.tar.gz --dir /tmp/launcher
               sha256="$(sha256sum /tmp/launcher/RustyMCLA-Launcher-linux-arm64.tar.gz | cut -d' ' -f1)"
             fi
-            scripts/install-notes.sh "${tag#v}" "$upstream" "$sha256" >> notes.md
+            # (no x86_64 launcher before 0.3.2: then only the ARM64 steps)
+            sha256_x86_64=""
+            if gh release download "$tag" --pattern RustyMCLA-Launcher-linux-x86_64.tar.gz --dir /tmp/launcher-x86_64 2>/dev/null; then
+              sha256_x86_64="$(sha256sum /tmp/launcher-x86_64/RustyMCLA-Launcher-linux-x86_64.tar.gz | cut -d' ' -f1)"
+            fi
+            scripts/install-notes.sh "${tag#v}" "$upstream" "$sha256" "$sha256_x86_64" >> notes.md
           elif [ -n "$rest" ]; then
             printf '%s\n' "$rest" >> notes.md
           else

@@ -171,10 +171,11 @@ impl LauncherApp {
             } else {
                 ui.label(RichText::new("○ Not set up yet").strong());
                 ui.label(
-                    RichText::new(
-                        "Install downloads the ARM64 build of Rusty MCLA and ffmpeg (about 200 MB), then builds \
+                    RichText::new(format!(
+                        "Install downloads the {} build of Rusty MCLA and ffmpeg (about 200 MB), then builds \
                          the game data from your disc (about 14 GB). Keep the handheld on the charger.",
-                    )
+                        tasks::ARCH
+                    ))
                     .weak(),
                 );
             }
@@ -376,14 +377,15 @@ impl eframe::App for LauncherApp {
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
                     ui.heading(RichText::new("Midnight Club: Los Angeles").size(28.0).strong());
-                    ui.label(RichText::new("for ARM64 handhelds").weak());
+                    ui.label(RichText::new(format!("for {} Linux handhelds", tasks::ARCH)).weak());
                 });
                 ui.label(
-                    RichText::new(
+                    RichText::new(format!(
                         "Plays Midnight Club: Los Angeles with Rusty MCLA, the unofficial PC port written in Rust, \
-                         natively on ARM64 from your own Xbox 360 disc, and adds it to Steam. Nothing from the game \
+                         natively on {} Linux from your own Xbox 360 disc, and adds it to Steam. Nothing from the game \
                          is downloaded.",
-                    )
+                        tasks::ARCH
+                    ))
                     .weak(),
                 );
                 ui.add_space(10.0);

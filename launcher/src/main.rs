@@ -1,13 +1,14 @@
-//! Midnight Club: Los Angeles launcher for ARM64 Linux handhelds (ArmadaOS on
-//! the Retroid Pocket 6, or any aarch64 Linux): installs this repository's
-//! ARM64 build of Rusty MCLA, builds the game data from the player's own disc
+//! Midnight Club: Los Angeles launcher for Linux handhelds: ARM64 (ArmadaOS on
+//! the Retroid Pocket 6, or any aarch64 Linux) and x86_64 (SteamOS on the
+//! Steam Deck or the ROG Ally, Bazzite...): installs this repository's build
+//! of Rusty MCLA for the CPU it runs on, builds the game data from the player's own disc
 //! with this repository's scripts, keeps it up to date, plays the game and
 //! adds it to Steam.
 
 mod app;
 mod tasks;
 
-const HELP: &str = "Midnight Club: Los Angeles (Rusty MCLA) launcher for ARM64
+const HELP: &str = "Midnight Club: Los Angeles (Rusty MCLA) launcher for Linux handhelds
 
 Without options the launcher window opens. It sets up Rusty MCLA in
 ~/.local/share/RustyMCLA-arm64 from your own Xbox 360 disc image, with the

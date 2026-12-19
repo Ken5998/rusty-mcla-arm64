@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Sets up Rusty MCLA (Midnight Club: Los Angeles) on an ARM64 Linux handheld:
-# gets this repository's ARM64 build of the game from its GitHub releases (or
-# keeps the one already here when it is the newest), gets ffmpeg, builds the
+# Sets up Rusty MCLA (Midnight Club: Los Angeles) on a Linux handheld, ARM64
+# or x86_64: gets this repository's build of the game for this CPU from its
+# GitHub releases (or keeps the one already here when it is the newest), gets
+# ffmpeg, builds the
 # game data from the player's own disc image with the game's own install tool,
 # writes the game's settings for a handheld and DIR/game/mcla.sh, which starts
 # the game. Running it again updates the game and resumes or repairs the data;

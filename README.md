@@ -24,6 +24,18 @@ ARM64 build of the game (GPL-3.0, with its source), never any game data: the
 game data is built on the handheld from your disc, and none may be published
 here.
 
+## On x86_64 handhelds (Steam Deck, ROG Ally, Legion Go)
+
+Upstream Rusty MCLA ships only for Windows, and its launcher needs WebView2,
+which Proton does not have. Since launcher 0.3.2 the releases carry the same
+Linux build for x86_64 too: `RustyMCLA-Launcher-linux-x86_64.tar.gz` and
+`RustyMCLA-game-linux-x86_64.tar.gz`, built on an x86_64 runner and checked
+in Fedora 44 like the ARM64 one. On SteamOS or Bazzite the steps below are the
+same with the x86_64 launcher: no Proton, the game runs natively on the
+handheld's Vulkan driver (RADV). SteamOS has `git`, `python3`, `curl` and
+`tar` already. 1920x1080 is affordable there; the Adreno-only notes below
+(UBWC, GPU preemption) do not apply.
+
 ## What you need
 
 - Your own Xbox 360 disc image (`.iso`) of *Midnight Club: Los Angeles,
@@ -35,7 +47,8 @@ here.
 
 ![The launcher with the disc image found in ROMs](docs/launcher-setup.png)
 
-1. In Desktop Mode, download `RustyMCLA-Launcher-linux-arm64.tar.gz` from
+1. In Desktop Mode, download `RustyMCLA-Launcher-linux-arm64.tar.gz`
+   (`RustyMCLA-Launcher-linux-x86_64.tar.gz` on a Steam Deck or ROG Ally) from
    [Releases](https://github.com/Ken5998/rusty-mcla-arm64/releases/latest)
    and unpack it.
 2. Start `RustyMCLA/rusty-mcla-launcher`. It looks for Xbox 360 disc images in
@@ -136,8 +149,8 @@ entry.
 | `scripts/add-to-steam.sh [DIR]` | Adds the game to Steam (`scripts/add-to-steam.py` writes the entry; images already in Steam are kept). |
 | `launcher/` | The launcher window (Rust, egui): runs `scripts/install.sh` from a fresh copy of this repository, then plays the game or adds it to Steam. |
 | `tests/` | The install with a stand-in game build, and the Steam entry against a made-up Steam folder. |
-| `.github/workflows/ci.yml` | The ARM64 build, its checks in Fedora 44 and the launcher, on ARM64 runners. |
-| `.github/workflows/release.yml` | Publishes the launcher, the game build and its source as a release. |
+| `.github/workflows/ci.yml` | The ARM64 and x86_64 builds, their checks in Fedora 44 and the launcher, each on a runner of its CPU. |
+| `.github/workflows/release.yml` | Publishes the launcher and the game build for ARM64 and x86_64, and their source, as a release. |
 | `.github/workflows/upstream-check.yml` | Every Monday: on a new Rusty MCLA release, rebases the patches, raises the launcher's version, runs the CI on `ci/upstream-vX.Y.Z` and, when green, merges into main and publishes the release; otherwise it opens an issue. |
 
 ## License

@@ -1,9 +1,10 @@
 name: Release
 
 # Publishes release vVERSION (the version in launcher/Cargo.toml) with the
-# launcher, the ARM64 build of the game (Rusty MCLA at upstream.json's commit
-# with patches/, its install tool and the artwork tool) and the patched source
-# the build is made from. No game files: on the device the launcher builds the
+# launcher and the build of the game (Rusty MCLA at upstream.json's commit with
+# patches/, its install tool and the artwork tool) for ARM64 and for x86_64
+# Linux, each built on a runner of its own, and the patched source the builds
+# are made from. No game files: on the device the launcher builds the
 # game data from the player's own disc.
 
 on:
@@ -19,8 +20,17 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    runs-on: ubuntu-24.04-arm
+  build:
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+          # 22.04 (glibc 2.35): the C parts (SDL) built against a newer glibc
+          # would need glibc 2.38, more than some SteamOS releases have.
+          - runner: ubuntu-22.04
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
@@ -41,20 +51,45 @@ jobs:
         run: |
           RUSTUP_TOOLCHAIN="$MCLA_RUST" scripts/build-game.sh out
           scripts/package-launcher.sh out
+          # One copy of the source is enough: the ARM64 build's.
+          [ "${{ matrix.arch }}" = arm64 ] || rm out/RustyMCLA-source.tar.gz
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.arch }}
+          path: out/
+          retention-days: 3
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: out
+          merge-multiple: true
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          ls -l out
           version="$(sed -n 's/^version = "\(.*\)"/\1/p' launcher/Cargo.toml | head -1)"
           upstream="$(python3 -c 'import json; print(json.load(open("upstream.json"))["version"])')"
-          files=(out/RustyMCLA-Launcher-linux-arm64.tar.gz out/RustyMCLA-game-linux-arm64.tar.gz out/RustyMCLA-source.tar.gz)
+          files=(out/RustyMCLA-Launcher-linux-arm64.tar.gz out/RustyMCLA-game-linux-arm64.tar.gz
+                 out/RustyMCLA-Launcher-linux-x86_64.tar.gz out/RustyMCLA-game-linux-x86_64.tar.gz out/RustyMCLA-source.tar.gz)
           sha256="$(sha256sum out/RustyMCLA-Launcher-linux-arm64.tar.gz | cut -d' ' -f1)"
+          sha256_x86_64="$(sha256sum out/RustyMCLA-Launcher-linux-x86_64.tar.gz | cut -d' ' -f1)"
           scripts/release-notes.sh "v$version" > notes.md
-          scripts/install-notes.sh "$version" "$upstream" "$sha256" >> notes.md
+          scripts/install-notes.sh "$version" "$upstream" "$sha256" "$sha256_x86_64" >> notes.md
           if gh release view "v$version" > /dev/null 2>&1; then
             gh release upload "v$version" "${files[@]}" --clobber
             gh release edit "v$version" --notes-file notes.md
           else
-            gh release create "v$version" "${files[@]}" --title "Midnight Club: Los Angeles $version for ARM64 Linux" \
+            gh release create "v$version" "${files[@]}" --title "Midnight Club: Los Angeles $version for Linux (ARM64 and x86_64)" \
               --notes-file notes.md --target "$(git rev-parse HEAD)"
           fi

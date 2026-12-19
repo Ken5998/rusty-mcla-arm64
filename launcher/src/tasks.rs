@@ -15,6 +15,8 @@ use std::sync::{Arc, Mutex};
 /// clone it keeps up to date in the data folder.
 pub const REPOSITORY: &str = "https://github.com/Ken5998/rusty-mcla-arm64";
 pub const PROJECT_PAGE: &str = "https://github.com/Ken5998/rusty-mcla-arm64";
+/// The build of the game this launcher installs: the one for the CPU it was built for.
+pub const ARCH: &str = if cfg!(target_arch = "aarch64") { "ARM64" } else { "x86_64" };
 
 /// Free space an install needs: the game data built from the disc (13.7 GB,
 /// upstream's figure) with room to make it, the game and ffmpeg (the disc
@@ -76,7 +78,7 @@ pub fn home() -> PathBuf {
 pub const RESOLUTIONS: &[(&str, &str)] = &[
     ("1280x720", "The Xbox 360's own resolution: the most frames per second"),
     ("1600x900", "Sharper, more power"),
-    ("1920x1080", "The Retroid Pocket 6's screen: the sharpest, the most power"),
+    ("1920x1080", "A 1080p screen (Retroid Pocket 6, ROG Ally): the sharpest, the most power"),
 ];
 
 /// The render scales offered, in percent of the window: below 100 the scene is drawn at fewer pixels and

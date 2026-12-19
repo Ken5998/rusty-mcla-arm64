@@ -1,11 +1,12 @@
 name: CI
 
 # Builds the game (Rusty MCLA at the pinned commit with patches/), its install
-# tool and the artwork tool on an ARM64 runner, then checks them in Fedora 44,
-# the base of ArmadaOS: every library they need is there, the scripts' unit
-# tests pass, a real install gets ffmpeg and stops cleanly at a stand-in disc,
-# and the artwork tool draws. The launcher (launcher/) is built on the ARM64
-# runner too, and its window opened on a virtual screen.
+# tool and the artwork tool on an ARM64 and on an x86_64 runner, then checks
+# each build in Fedora 44, the base of ArmadaOS (and of Bazzite): every library
+# they need is there, the scripts' unit tests pass, a real install gets ffmpeg
+# and stops cleanly at a stand-in disc, and the artwork tool draws. The
+# launcher (launcher/) is built on both runners too, and its window opened on
+# a virtual screen.
 
 on:
   # Every branch: work reaches main without pull requests, once this is green.
@@ -28,7 +29,17 @@ env:
 
 jobs:
   game:
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+          # 22.04 (glibc 2.35): the C parts (SDL) built against a newer glibc
+          # would need glibc 2.38, more than some SteamOS releases have.
+          - runner: ubuntu-22.04
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
@@ -48,22 +59,32 @@ jobs:
           workspaces: |
             src/rusty-mcla/mcla-rs -> target
             tools/steam-art -> target
-          key: ${{ hashFiles('upstream.json', 'patches/*.patch') }}
+          key: ${{ matrix.arch }}-${{ hashFiles('upstream.json', 'patches/*.patch') }}
       - name: Build the game
         run: scripts/build-game.sh out
       - name: The build
         run: |
-          tar -tzvf out/RustyMCLA-game-linux-arm64.tar.gz
+          tar -tzvf out/RustyMCLA-game-linux-${{ matrix.arch }}.tar.gz
           ls -l out
       - uses: actions/upload-artifact@v4
         with:
-          name: game
-          path: out/RustyMCLA-game-linux-arm64.tar.gz
+          name: game-${{ matrix.arch }}
+          path: out/RustyMCLA-game-linux-${{ matrix.arch }}.tar.gz
           retention-days: 7
 
   fedora:
     needs: game
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+          # 22.04 (glibc 2.35): the C parts (SDL) built against a newer glibc
+          # would need glibc 2.38, more than some SteamOS releases have.
+          - runner: ubuntu-22.04
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
     container: registry.fedoraproject.org/fedora:44
     timeout-minutes: 30
     steps:
@@ -79,7 +100,7 @@ jobs:
           ref: ${{ inputs.ref }}
       - uses: actions/download-artifact@v4
         with:
-          name: game
+          name: game-${{ matrix.arch }}
           path: out
       - name: Unit tests
         run: |
@@ -88,7 +109,7 @@ jobs:
       - name: The game finds its libraries
         run: |
           mkdir -p "$RUNNER_TEMP/game"
-          tar -xzf out/RustyMCLA-game-linux-arm64.tar.gz -C "$RUNNER_TEMP/game" --strip-components=1
+          tar -xzf out/RustyMCLA-game-linux-${{ matrix.arch }}.tar.gz -C "$RUNNER_TEMP/game" --strip-components=1
           cat "$RUNNER_TEMP/game/VERSION"
           for exe in "$RUNNER_TEMP"/game/bin/*; do
             file "$exe"
@@ -106,7 +127,7 @@ jobs:
           mkdir -p "$home/discs"
           truncate -s 64M "$home/discs/Midnight Club - Los Angeles (USA).iso"
           status=0
-          HOME="$home" MCLA_GAME_ARCHIVE="$PWD/out/RustyMCLA-game-linux-arm64.tar.gz" MCLA_DATA_SPACE=1000 \
+          HOME="$home" MCLA_GAME_ARCHIVE="$PWD/out/RustyMCLA-game-linux-${{ matrix.arch }}.tar.gz" MCLA_DATA_SPACE=1000 \
             scripts/install.sh "$home/discs/Midnight Club - Los Angeles (USA).iso" > install.log 2>&1 || status=$?
           cat install.log
           test "$status" != 0
@@ -125,7 +146,17 @@ jobs:
           tail -40 game.log
 
   launcher:
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+          # 22.04 (glibc 2.35): the C parts (SDL) built against a newer glibc
+          # would need glibc 2.38, more than some SteamOS releases have.
+          - runner: ubuntu-22.04
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -141,7 +172,7 @@ jobs:
         run: |
           cargo test --release --locked --manifest-path launcher/Cargo.toml
           scripts/package-launcher.sh out
-          tar -tzvf out/RustyMCLA-Launcher-linux-arm64.tar.gz
+          tar -tzvf out/RustyMCLA-Launcher-linux-${{ matrix.arch }}.tar.gz
       - name: Open the launcher window
         run: |
           # Still open after 10 seconds (timeout ends it with 124): it started.
