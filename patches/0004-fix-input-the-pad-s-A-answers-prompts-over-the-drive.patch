@@ -1,4 +1,4 @@
-From af1d19134975c63bfb7d88109450758b425be994 Mon Sep 17 00:00:00 2001
+From 9c177110426ffbba0ce7aa3202ca9abd46a0ab85 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Kenan=20Kasumovi=C4=87?=
  <46025606+Ken5998@users.noreply.github.com>
 Date: Mon, 26 Oct 2026 16:59:57 +0000
@@ -12,10 +12,10 @@ keyboard's Enter. A now sets the same accept as Enter there too.
  1 file changed, 3 insertions(+)
 
 diff --git a/mcla-rs/crates/game/src/main.rs b/mcla-rs/crates/game/src/main.rs
-index 1e339d9..1642b79 100644
+index 1cfa8ea..45731c7 100644
 --- a/mcla-rs/crates/game/src/main.rs
 +++ b/mcla-rs/crates/game/src/main.rs
-@@ -3254,6 +3254,9 @@ impl App {
+@@ -3278,6 +3278,9 @@ impl App {
              self.game.nav_map |= p(6) && (self.game.show_map || self.game.phone_call_up());
              return;
          }
@@ -26,5 +26,5 @@ index 1e339d9..1642b79 100644
          // stay what they are - the original's editor cannot give them away.)
          let slots = self.game.mc4_controls(self.hyd_on && self.game.hydraulics);
 -- 
-2.43.0
+2.56.1
 

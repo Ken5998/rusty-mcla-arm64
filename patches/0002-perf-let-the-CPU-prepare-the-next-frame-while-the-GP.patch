@@ -1,4 +1,4 @@
-From 6db16843bf200cd46c4e3ac9a57d235e86d3e736 Mon Sep 17 00:00:00 2001
+From 029941f984cfdbed97c39431d1216586bcc699b8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Kenan=20Kasumovi=C4=87?=
  <46025606+Ken5998@users.noreply.github.com>
 Date: Sun, 25 Oct 2026 16:28:02 +0000
@@ -15,10 +15,10 @@ swapchain paces the frames); MCLA_PRESENT_NOTIFY=1 restores it.
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/mcla-rs/crates/game/src/main.rs b/mcla-rs/crates/game/src/main.rs
-index 6d4c36d..1e339d9 100644
+index db1e060..1cfa8ea 100644
 --- a/mcla-rs/crates/game/src/main.rs
 +++ b/mcla-rs/crates/game/src/main.rs
-@@ -14876,7 +14876,14 @@ log::info!("stuck2: car {} {} grounded {} up.y {:.2} speed {:.2} rpm {:.0} veh {
+@@ -14905,7 +14905,14 @@ log::info!("stuck2: car {} {} grounded {} up.y {:.2} speed {:.2} rpm {:.0} veh {
              log::info!("impostor check: frame {}: {} of {} bytes differ", self.frame_no, d, n);
          }
          gpuprof::after_submit();
@@ -35,5 +35,5 @@ index 6d4c36d..1e339d9 100644
          let t_end = now.elapsed().as_secs_f32() * 1000.0;
          if self.framelog.is_some() {
 -- 
-2.43.0
+2.56.1
 

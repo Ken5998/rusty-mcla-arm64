@@ -1,4 +1,4 @@
-From d4951d256499e3e140190bfb882bec9920fe308d Mon Sep 17 00:00:00 2001
+From f1000d749d06bdf87bfe7d9c43b126623a1917cc Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Kenan=20Kasumovi=C4=87?=
  <46025606+Ken5998@users.noreply.github.com>
 Date: Mon, 26 Oct 2026 19:02:59 +0000
@@ -50,5 +50,5 @@ index 186fdb3..5ad6cc5 100644
          // raised (`showCountdown`, one number per 1/countdownUpdate frames)
          if race.is_some() && !r.go_only && r.countdown > 0.0 && r.countdown <= 3.0 && !self.countdown_shown {
 -- 
-2.43.0
+2.56.1
 

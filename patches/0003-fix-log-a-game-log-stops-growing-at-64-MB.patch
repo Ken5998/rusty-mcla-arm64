@@ -1,4 +1,4 @@
-From d98471390ca59de65eb20ed1ecb27a4578e3e475 Mon Sep 17 00:00:00 2001
+From b2a1cd9b369fc2f5e90da70f3c74cbf8b6d5b780 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Kenan=20Kasumovi=C4=87?=
  <46025606+Ken5998@users.noreply.github.com>
 Date: Mon, 26 Oct 2026 16:34:34 +0000
@@ -11,7 +11,7 @@ stderr still gets every line.
  1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/mcla-rs/crates/game/src/hooks.rs b/mcla-rs/crates/game/src/hooks.rs
-index f123391..fcb956c 100644
+index 65ab8c4..8aee0e9 100644
 --- a/mcla-rs/crates/game/src/hooks.rs
 +++ b/mcla-rs/crates/game/src/hooks.rs
 @@ -26,6 +26,9 @@ use std::time::{Duration, Instant};
@@ -59,5 +59,5 @@ index f123391..fcb956c 100644
                          }
                          LogMsg::Flush(done) => {
 -- 
-2.43.0
+2.56.1
 

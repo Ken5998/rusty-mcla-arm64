@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/holdmysocks/rusty-mcla",
-  "commit": "9f2683e390e0ab5dcaebe81cb8463c67478be973",
-  "version": "0.25.0",
+  "commit": "0ae6a71b1a14c89be1dd097e34511bc541d72c79",
+  "version": "0.26.0",
   "rust": "1.99.0",
-  "verified_utc": "2026-12-14T21:45:19Z"
+  "verified_utc": "2026-12-28T14:31:41Z"
 }
